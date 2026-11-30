@@ -57,7 +57,8 @@ void check_stereotomy(
         if (assembly.guide.base_plane().has_value()) {
             const double z_base = assembly.guide.base_plane()->origin()[2];
             for (const size_t fk : mesh.faces()) {
-                for (const size_t vk : mesh.face_vertices(fk).value()) {
+                const std::vector<size_t> corners = mesh.face_vertices(fk).value();
+                for (const size_t vk : corners) {
                     const Point pt = mesh.vertex_point(vk).value();
                     check(pt[2] >= z_base - 1e-1, label + ": vertex dipped below flat_base");
                 }
@@ -250,7 +251,8 @@ int main() {
         for (const std::shared_ptr<NodeBlockElement>& block : hotwire_abeille.blocks()) {
             const Mesh& mesh = block->model_geometry_mesh();
             for (const size_t fk : mesh.faces()) {
-                for (const size_t vk : mesh.face_vertices(fk).value()) {
+                const std::vector<size_t> corners = mesh.face_vertices(fk).value();
+                for (const size_t vk : corners) {
                     const Point pt = mesh.vertex_point(vk).value();
                     x_max = std::max(x_max, std::abs(pt[0]));
                     y_max = std::max(y_max, std::abs(pt[1]));
@@ -297,7 +299,8 @@ int main() {
             const Mesh& mesh = block->model_geometry_mesh();
             double z_min = std::numeric_limits<double>::max();
             for (const size_t fk : mesh.faces()) {
-                for (const size_t vk : mesh.face_vertices(fk).value()) {
+                const std::vector<size_t> corners = mesh.face_vertices(fk).value();
+                for (const size_t vk : corners) {
                     const Point pt = mesh.vertex_point(vk).value();
                     z_min = std::min(z_min, pt[2]);
                 }

@@ -59,7 +59,8 @@ void append_effective_cut(NodeBlockElement& block, const Plane& candidate) {
     double max_dist = std::numeric_limits<double>::lowest();
 
     for (const size_t fk : current.faces()) {
-        for (const size_t vk : current.face_vertices(fk).value()) {
+        const std::vector<size_t> corners = current.face_vertices(fk).value();
+        for (const size_t vk : corners) {
             const Point pt = current.vertex_point(vk).value();
             const double d = (pt - candidate.origin()).dot(candidate.z_axis());
             min_dist = std::min(min_dist, d);
@@ -428,7 +429,8 @@ std::vector<std::shared_ptr<NodeBlockElement>> filter_crown_component(
         }
         const Mesh& mesh = candidates[i]->model_geometry_mesh();
         for (const size_t fk : mesh.faces()) {
-            for (const size_t vk : mesh.face_vertices(fk).value()) {
+            const std::vector<size_t> corners = mesh.face_vertices(fk).value();
+            for (const size_t vk : corners) {
                 const double z = mesh.vertex_point(vk).value()[2];
                 if (z > best_z) {
                     best_z = z;
@@ -537,7 +539,8 @@ std::vector<std::shared_ptr<NodeBlockElement>> PlaitedStereotomy::compute_blocks
     if (guide.base_plane().has_value()) {
         const Plane& base = *guide.base_plane();
         for (const size_t fk : guide.mesh.faces()) {
-            for (const size_t vk : guide.mesh.face_vertices(fk).value()) {
+            const std::vector<size_t> corners = guide.mesh.face_vertices(fk).value();
+            for (const size_t vk : corners) {
                 const Point pt = guide.mesh.vertex_point(vk).value();
                 if ((pt - base.origin()).dot(base.z_axis()) < -1.0) {
                     mesh_below_base = true;
@@ -569,7 +572,8 @@ std::vector<std::shared_ptr<NodeBlockElement>> PlaitedStereotomy::compute_blocks
                 const Mesh& pre_mesh = block->model_geometry_mesh();
                 double max_dist = std::numeric_limits<double>::lowest();
                 for (const size_t fk : pre_mesh.faces()) {
-                    for (const size_t vk : pre_mesh.face_vertices(fk).value()) {
+                    const std::vector<size_t> corners = pre_mesh.face_vertices(fk).value();
+                    for (const size_t vk : corners) {
                         const Point pt = pre_mesh.vertex_point(vk).value();
                         max_dist = std::max(max_dist, (pt - base.origin()).dot(base.z_axis()));
                     }

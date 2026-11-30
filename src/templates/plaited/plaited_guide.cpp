@@ -795,7 +795,8 @@ std::optional<Plane> PlaitedGuide::compute_base_plane() const {
     double z_max = std::numeric_limits<double>::lowest();
 
     for (const size_t fk : mesh.faces()) {
-        for (const size_t vk : mesh.face_vertices(fk).value()) {
+        const std::vector<size_t> corners = mesh.face_vertices(fk).value();
+        for (const size_t vk : corners) {
             const Point pt = mesh.vertex_point(vk).value();
             z_min = std::min(z_min, pt[2]);
             z_max = std::max(z_max, pt[2]);
